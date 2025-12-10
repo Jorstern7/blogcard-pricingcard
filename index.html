@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Health Blog + Pricing Sections</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#37b24d;
+    --primary-600:#2f9e44;
+    --text:#0b1b13;
+    --muted:#5a6a60;
+    --card:#ffffff;
+    --card-ink:#12241a;
+    --surface:#f0f8f3;
+    --ring: 0 1px 1px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.08);
+    --radius-lg:16px;
+    --radius-xl:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text);
+    background:linear-gradient(#f6fbf8,#e9f6ef);
+  }
+
+  /* Utilities */
+  .container{max-width:1120px;margin:48px auto;padding:0 24px}
+  .sr{position:absolute;left:-9999px}
+  .pill{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-weight:600;font-size:.9rem;color:#0e3a22;background:#dff6e8;border-radius:999px;
+    padding:.35rem .8rem
+  }
+  .pill::before{
+    content:"";
+    width:8px;height:8px;border-radius:999px;background:var(--primary);
+  }
+  .button{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    padding:15px 26px;border-radius:14px;font-weight:800;letter-spacing:.2px;
+    background:var(--primary);color:#fff;text-decoration:none;box-shadow:var(--ring);
+    transition:transform .08s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .button:hover{transform:translateY(-1px);background:var(--primary-600)}
+  .checklist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+  .checklist li{display:flex;align-items:flex-start;gap:10px;color:#10251a}
+  .checklist svg{flex:0 0 22px}
+
+  /* ============== BLOG SECTION ============== */
+  .blog-section .grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:32px;
+  }
+  .blog-card{
+    background:var(--card);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--ring);
+  }
+  .blog-card .media{
+    aspect-ratio: 16 / 9;background:#e7efe8;display:block;width:100%;object-fit:cover;
+  }
+  .blog-card .content{padding:22px 22px 24px}
+  .blog-card .title{
+    margin:10px 0 8px;font-size:1.35rem;line-height:1.25;font-weight:800;color:#08351e;
+  }
+  .blog-card .meta{color:#3b5a46;font-weight:600;margin:0 0 12px}
+  .blog-card .excerpt{color:var(--muted);line-height:1.6;margin:0 0 16px}
+  .blog-card .read-more{
+    display:inline-flex;align-items:center;font-weight:700;color:var(--primary);
+    text-decoration:none;gap:6px
+  }
+  .blog-card .read-more svg{transition:transform .15s ease}
+  .blog-card .read-more:hover svg{transform:translateX(3px)}
+
+  /* ============== PRICING SECTION ============== */
+  .pricing-wrap{
+    border-radius:32px;background:var(--surface);
+    padding:56px 28px;box-shadow:var(--ring)
+  }
+  .pricing-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:stretch;
+  }
+  .price-card{
+    background:var(--card);border-radius:24px;padding:34px 26px 30px;box-shadow:var(--ring);
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+  }
+  .price-icon{
+    width:84px;height:84px;border-radius:22px;background:#e8f7ee;display:grid;place-items:center;
+    margin-bottom:16px;
+  }
+  .price-title{font-size:2rem;line-height:1.1;margin:2px 0 8px;font-weight:800}
+  .price{
+    font-size:64px;line-height:1;font-weight:900;color:#0b3d23;margin:6px 0 8px;
+  }
+  .per{color:#274b38;font-weight:700;margin-bottom:18px}
+  .cta{margin-top:22px}
+  .price-card .button{width:min(260px,100%)}
+
+  /* small helpers for SVG sizing */
+  .icon{width:40px;height:40px;display:block;color:var(--primary)}
+  .icon-lg{width:56px;height:56px}
+</style>
+</head>
+<body>
+
+  <!-- =================== BLOG CARDS SECTION =================== -->
+  <section class="blog-section container" aria-labelledby="blog-heading">
+    <h2 id="blog-heading" class="sr">Latest health articles</h2>
+
+    <div class="grid">
+      <!-- Card 1 -->
+      <article class="blog-card">
+        <img class="media" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop" alt="Pregnant woman relaxing on a couch">
+        <div class="content">
+          <span class="pill">Pregnntg</span>
+          <h3 class="title">Tips for a Healthy Pregnancy</h3>
+          <p class="meta">April 10, 2024</p>
+          <p class="excerpt">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+          <a class="read-more" href="#">
+            Read More
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="blog-card">
+        <img class="media" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop" alt="Doctor talking with a patient">
+        <div class="content">
+          <span class="pill">Denting</span>
+          <h3 class="title">The Importance of Regular Checkups</h3>
+          <p class="meta">April 9, 2024</p>
+          <p class="excerpt">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor icidunt ut labore et dolore.</p>
+          <a class="read-more" href="#">
+            Read More
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================== PRICING CARDS SECTION =================== -->
+  <section class="container" aria-labelledby="pricing-heading">
+    <h2 id="pricing-heading" class="sr">Pricing plans</h2>
+
+    <div class="pricing-wrap">
+      <div class="pricing-grid">
+
+        <!-- Pregnancy Care -->
+        <article class="price-card">
+          <div class="price-icon">
+            <!-- heart-in-belly icon -->
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 20a7 7 0 1 1 0-14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 7c1.657 0 3 1.343 3 3 0 2.25-3 4-3 4s-3-1.75-3-4c0-1.657 1.343-3 3-3Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="price-title">Pregnancy Care</h3>
+          <div class="price">$49</div>
+          <div class="per">/year</div>
+
+          <ul class="checklist">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Emergency Medical Treatment
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Highly Experienced Doctors
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Highest Success Rate
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Telephone Service
+            </li>
+          </ul>
+
+          <div class="cta">
+            <a class="button" href="#">Apply now</a>
+          </div>
+        </article>
+
+        <!-- Health Checkup -->
+        <article class="price-card">
+          <div class="price-icon">
+            <!-- stethoscope -->
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 3v6a4 4 0 1 0 8 0V3M2 6h8M14 11a5 5 0 0 0 5 5h1a2 2 0 1 1-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="price-title">Health Checkup</h3>
+          <div class="price">$99</div>
+          <div class="per">/year</div>
+
+          <ul class="checklist">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Emergency MedicaTreatment
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Highly Experienced Doctors
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Highest Success Rate
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Telephone Service
+            </li>
+          </ul>
+
+          <div class="cta">
+            <a class="button" href="#">Apply now</a>
+          </div>
+        </article>
+
+        <!-- Dental Care -->
+        <article class="price-card">
+          <div class="price-icon">
+            <!-- tooth -->
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 3c-2 0-4 2-4 5 0 6 3 8 4 8 1 0 2-2 3-2s2 2 3 2 4-2 4-8c0-3-2-5-4-5-2 0-3 1-3 1s-1-1-3-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="16.8" cy="7.2" r="1.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="price-title">Dental Care</h3>
+          <div class="price">$149</div>
+          <div class="per">/year</div>
+
+          <ul class="checklist">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Emergency Medical Treatment
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Highly Experienced Doctors
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Highest Success Rate
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" stroke="#c7ecd6" stroke-width="2"/>
+                <path d="m7 12 3 3 7-7" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Telephone Service
+            </li>
+          </ul>
+
+          <div class="cta">
+            <a class="button" href="#">Apply now</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
